@@ -28,7 +28,7 @@
 8. [Electron Density Maps & Real-Space Carving](#8-electron-density-maps--real-space-carving)
 9. [GROMACS Molecular Dynamics Simulation Suite](#9-gromacs-molecular-dynamics-simulation-suite)
 10. [CarboxMol Crystallographic Language (CXL) Macro Automation](#10-carboxmol-crystallographic-language-cxl-macro-automation)
-11. [Command-Line Interface (CLI) & Local Server Operations](#11-command-line-interface-cli--local-server-operations)
+11. [Web Studio, PWA & Optional Local Developer CLI](#11-web-studio-pwa--optional-local-developer-cli)
 12. [Academic Citation & Ecosystem Interoperability](#12-academic-citation--ecosystem-interoperability)
 
 ---
@@ -229,13 +229,15 @@ Scripts are validated via `validate_cxl_script(text)` and executed either throug
 
 ---
 
-## 11. Command-Line Interface (CLI) & Local Server Operations
+## 11. Web Studio, PWA & Optional Local Developer CLI
 
-The `carboxmol` command-line utility provides direct access to all major subsystems:
+**CarboxMol** is delivered as a **Web-native 3D Studio and Installable Progressive Web App (PWA)** at [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html) — end users do not need to install any standalone desktop application.
+
+For developers operating an optional local compute bridge from the pre-release source repository, the `carboxmol` helper CLI exposes the following verified subcommands:
 
 ```bash
-# Launch interactive 3D WebGL Studio
-carboxmol 4LGN
+# Start local development / compute bridge server (for local GROMACS execution)
+carboxmol server --host 127.0.0.1 --port 8050 --no-browser
 
 # Run stereochemical and geometric validation
 carboxmol validate 4LGN
@@ -247,13 +249,10 @@ carboxmol pli 4LGN --ligand 017
 carboxmol metal 4LGN --cutoff 2.80
 
 # Perform real-space geometric refinement
-carboxmol refine 4LGN --chain A --start 20 --end 30 -o refined.pdb
+carboxmol refine 4LGN --chain A --start 20 --end 30 --cycles 40 -o refined.pdb
 
-# Execute CXL macro script
+# Validate and execute a CXL macro script
 carboxmol script pipeline.cxl
-
-# Start headless microservices server
-carboxmol server --host 127.0.0.1 --port 8050 --no-browser
 ```
 
 ---

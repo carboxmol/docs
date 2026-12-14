@@ -1,6 +1,8 @@
-# CarboxMol Əmr Sətri İnterfeysi (CLI)
+# CarboxMol Tərtibatçı CLI və Lokal Körpü (Opsional)
 
-`carboxmol` əmri Python paketi ilə birlikdə quraşdırılır (`carboxmol` repozitoriyasında `pip install -e .`). Bütün alt əmrlər həm yerli PDB/mmCIF faylını, həm də RCSB PDB-dən avtomatik endirilən 4 simvollu PDB kodunu qəbul edir.
+> **Veb və PWA Modeli:** İstifadəçilər **CarboxMol**-u birbaşa brauzerdə [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html) ünvanında işlədir və ya istənilən cihazda PWA kimi quraşdırırlar — ayrıca masaüstü tətbiq yükləməyə ehtiyac yoxdur. Aşağıdakı `carboxmol` CLI yalnız opsional lokal tərtibatçı/hesablama körpüsü üçündür (`carboxmol` mənbə repozitoriyasında `pip install -e .`).
+
+Bütün alt əmrlər həm yerli PDB/mmCIF faylını, həm də RCSB PDB-dən avtomatik endirilən 4 simvollu PDB kodunu qəbul edir.
 
 ```bash
 carboxmol [--version] [--host HOST] [--port PORT] [--no-browser] [ALT_ƏMR | PDB_KODU] ...

@@ -1,6 +1,8 @@
-# ממשק שורת הפקודה של CarboxMol (CLI)
+# ממשק פיתוח מקומי של CarboxMol (CLI — אופציונלי)
 
-הפקודה `carboxmol` מותקנת יחד עם חבילת הפייתון (`pip install -e .` בתוך מאגר `carboxmol`). כל תת-הפקודות מקבלות נתיב לקובץ PDB/mmCIF מקומי או קוד PDB בן 4 תווים הנמשך אוטומטית מ-RCSB PDB.
+> **גישת Web ו-PWA:** משתמשי קצה מפעילים את **CarboxMol** ישירות בדפדפן בכתובת [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html) או מתקינים כאפליקציית PWA חוצת פלטפורמות — ללא צורך בתוכנה שולחנית נפרדת. הפקודות להלן מיועדות לגשר חישוב/פיתוח מקומי בלבד (`pip install -e .` מתוך מאגר המקור של `carboxmol`).
+
+כל תת-הפקודות מקבלות נתיב לקובץ PDB/mmCIF מקומי או קוד PDB בן 4 תווים הנמשך אוטומטית מ-RCSB PDB.
 
 ```bash
 carboxmol [--version] [--host HOST] [--port PORT] [--no-browser] [SUBCOMMAND | PDB_ID] ...

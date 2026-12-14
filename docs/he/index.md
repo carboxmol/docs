@@ -25,28 +25,30 @@
 
 ---
 
-## 2. התקנה
+## 2. גישה לסטודיו האינטרנטי והתקנת PWA (ללא תוכנה שולחנית נפרדת)
 
-```bash
-pip install carboxmol
-```
+**CarboxMol** פועלת אך ורק כ**אפליקציית WebGL תלת-ממדית בדפדפן וכאפליקציית Web מתקדמת (PWA)** — ללא צורך בהורדת תוכנת התקנה שולחנית נפרדת:
 
-התקנה מתוך מאגר הקוד:
+* **פתיחה ישירה בדפדפן:** [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)
+* **התקנה כ-PWA בכל מערכות ההפעלה:**
+  * **Chrome / Edge / Brave (macOS, Windows, Linux):** לחץ על סמל **Install CarboxMol** בשורת הכתובת.
+  * **Safari ב-macOS:** בחר **File -> Add to Dock...**.
+  * **iOS / iPadOS (Safari):** הקש על **שיתוף -> הוסף למסך הבית**.
+  * **Android (Chrome / Edge):** הקש על התפריט -> **התקן אפליקציה**.
+
+### גשר פיתוח מקומי אופציונלי (קוד מקור טרום-השקה)
+למפתחים עם גישה למאגר המקור (טרם פורסם ב-PyPI הציבורי):
 ```bash
 git clone https://github.com/carboxmol/carboxmol.git
 cd carboxmol
 pip install -e .
-```
-
-אימות התקנה:
-```bash
-carboxmol --version
+python -c "import carboxmol; print('CarboxMol version:', carboxmol.__version__)"
 ```
 
 ---
 
 ## 3. סטודיו ומשאבים גרפיים
 
-* **סטודיו WebGL אינטראקטיבי:** [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)
+* **סטודיו WebGL אינטראקטיבי (PWA):** [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)
 * **אתר רשמי:** [https://carboxmol.github.io/](https://carboxmol.github.io/)
-* **מאגר קוד מקור:** [https://github.com/carboxmol/carboxmol](https://github.com/carboxmol/carboxmol)
+* **מדריך PWA וגישה:** [https://carboxmol.github.io/downloads.html](https://carboxmol.github.io/downloads.html)

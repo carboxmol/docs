@@ -41,23 +41,24 @@ Structure (PDB/mmCIF Girişi, Fəza Qrupu, Elementar Qəfəs)
 
 ---
 
-## 3. Quraşdırma
+## 3. Veb Studio və PWA İstifadəsi (Ayrıca Masaüstü Proqram Lazım Deyil)
 
-### Pip vasitəsilə Quraşdırma
-```bash
-pip install carboxmol
-```
+**CarboxMol** tamamilə **Veb-əsaslı 3D Kristalloqrafiya Studiyası və Quraşdırıla Bilən PWA (Progressive Web App)** kimi işləyir — ayrıca masaüstü quraşdırıcı (installer) və ya əməliyyat sistemi binarı yükləməyə ehtiyac yoxdur:
 
-### Mənbə Kodundan Quraşdırma
+* **Brauzerdə birbaşa açın:** [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)
+* **İstənilən cihazda PWA kimi quraşdırın:**
+  * **Chrome / Edge / Brave (macOS, Windows, Linux):** Studiya səhifəsini açın və ünvan sətrindəki **Install CarboxMol** düyməsini sıxın.
+  * **Safari (macOS):** **File -> Add to Dock...** seçin.
+  * **iOS / iPadOS (Safari):** **Share -> Add to Home Screen** seçin.
+  * **Android (Chrome / Edge):** Menyu -> **Install app** seçin.
+
+### Opsional Lokal Tərtibatçı / Hesablama Körpüsü (Ön-Buraxılış Mənbə)
+Yerli hesablama körpüsü (məsələn, lokal GROMACS icrası) qurmaq istəyən tədqiqatçılar repozitoriya girişi əldə etdikdən sonra mənbə kodundan quraşdıra bilərlər (ictimai PyPI-də dərc olunmayıb):
+
 ```bash
 git clone https://github.com/carboxmol/carboxmol.git
 cd carboxmol
 pip install -e .
-```
-
-### Yoxlama
-```bash
-carboxmol --version
 python -c "import carboxmol; print('CarboxMol versiyası:', carboxmol.__version__)"
 ```
 
@@ -65,25 +66,23 @@ python -c "import carboxmol; print('CarboxMol versiyası:', carboxmol.__version_
 
 ## 4. Sürətli Başlanğıc
 
-PDB kodunu daxil edərək 3D WebGL Studio-nu brauzerdə açmaq:
-```bash
-carboxmol 4LGN
-```
+İstənilən PDB strukturunu birbaşa brauzerdə açın:
 
-Koordinat faylının həndəsi validasiyasını icra etmək:
-```bash
-carboxmol validate struktur.pdb
-```
+* `https://carboxmol.github.io/studio.html?pdb=3X2M` — İnsan Aldoza Reduktazası (0.93 Å, Asp149–Glu162 LBHB)
+* `https://carboxmol.github.io/studio.html?pdb=1OEW` — Endotiapepsin (0.90 Å sub-atomik etalon)
 
-Metal koordinasiya sferasını təhlil etmək:
-```bash
-carboxmol metal struktur.pdb
+Studiyanın daxili **Carbox · CXL Terminal** panelində heç bir proqram quraşdırmadan əmrləri icra edə bilərsiniz:
+
+```text
+carbox analyze 3X2M
+carbox density 3X2M
+carbox ligands 3X2M
 ```
 
 ---
 
 ## 5. Veb Studio və Qrafik Resurslar
 
-* **İnteraktiv WebGL Studio:** [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)
+* **İnteraktiv WebGL Studio (PWA):** [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)
 * **Rəsmi Veb Portalı:** [https://carboxmol.github.io/](https://carboxmol.github.io/)
-* **Mənbə Kodu Repozitoriyası:** [https://github.com/carboxmol/carboxmol](https://github.com/carboxmol/carboxmol)
+* **PWA və Giriş Mərkəzi:** [https://carboxmol.github.io/downloads.html](https://carboxmol.github.io/downloads.html)

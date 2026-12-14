@@ -50,57 +50,48 @@ Structure (PDB/mmCIF Entry, Space Group, Unit Cell)
 
 ---
 
-## 3. Installation
+## 3. Web Studio & PWA Access (No Standalone Desktop Installer Required)
 
-### Prerequisites
-* Python 3.9 through 3.14
-* C++17 compatible compiler (optional, for accelerated coordinate routines)
-* Node.js 18+ (for WebGL Studio build tools, optional)
+**CarboxMol** is delivered exclusively as a **Web-native 3D Crystallographic Studio & Installable Progressive Web App (PWA)** — no standalone desktop application installer or OS binary is required:
 
-### Standard Installation via Pip
-```bash
-pip install carboxmol
-```
+* **Launch directly in any modern browser:** [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)
+* **Install as a Cross-OS PWA:**
+  * **Chrome / Edge / Brave (macOS, Windows, Linux):** Open the Studio URL and click **Install CarboxMol** in the address bar.
+  * **Safari on macOS:** Open the Studio URL and choose **File -> Add to Dock...**.
+  * **iOS / iPadOS (Safari):** Tap **Share -> Add to Home Screen**.
+  * **Android (Chrome / Edge):** Tap menu -> **Install app**.
 
-### Installation from Source Repository
+### Optional Local Developer / Compute Bridge (Pre-Release Source)
+For institutional developers running an optional local compute bridge (e.g., local GROMACS execution), the pre-release source modules (`carboxmol.core`, `carboxmol.macro`, `carboxmol.gromacs`) are installed from source once repository access is granted (not yet published on public PyPI):
+
 ```bash
 git clone https://github.com/carboxmol/carboxmol.git
 cd carboxmol
 pip install -e .
-```
-
-### Verification
-Verify the installation by querying version metadata and running self-checks:
-```bash
-carboxmol --version
 python -c "import carboxmol; print('CarboxMol version:', carboxmol.__version__)"
 ```
 
 ---
 
-## 4. Quickstart: Launching the Workbench
+## 4. Quickstart: Inspecting a Structure in CarboxMol Web Studio
 
-To launch the interactive 3D WebGL studio with a specific PDB structure directly from your terminal:
+Open any PDB entry directly in the browser via URL parameter or the Studio search bar:
 
-```bash
-# Fetch and open human carbonic anhydrase II (PDB: 4LGN) in default browser
-carboxmol 4LGN
-```
+* `https://carboxmol.github.io/studio.html?pdb=3X2M` — Human Aldose Reductase (0.93 Å, Asp149–Glu162 LBHB)
+* `https://carboxmol.github.io/studio.html?pdb=1OEW` — Endothiapepsin (0.90 Å sub-atomic benchmark)
 
-To run a headless geometric validation on a local coordinate file:
-```bash
-carboxmol validate structure.pdb
-```
+Inside the Studio's built-in **Carbox · CXL Terminal**, you can execute interactive Carbox commands and `.cxl` macros directly in the browser without installing any desktop software:
 
-To inspect metal coordination polyhedra:
-```bash
-carboxmol metal structure.pdb
+```text
+carbox analyze 3X2M
+carbox density 3X2M
+carbox ligands 3X2M
 ```
 
 ---
 
 ## 5. Web Studio & Graphical Resources
 
-* **Interactive WebGL Studio:** [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)
+* **Interactive WebGL Studio (PWA):** [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)
 * **Official Web Portal:** [https://carboxmol.github.io/](https://carboxmol.github.io/)
-* **Source Code Repository:** [https://github.com/carboxmol/carboxmol](https://github.com/carboxmol/carboxmol)
+* **PWA & Access Hub:** [https://carboxmol.github.io/downloads.html](https://carboxmol.github.io/downloads.html)

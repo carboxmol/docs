@@ -33,25 +33,23 @@ Mərhələ 5: İstehsalat Molekulyar Dinamikası
 
 ---
 
-## 3. Python API ilə İdarəetmə
+## 3. Python API ilə İdarəetmə (Lokal Hesablama Körpüsü)
+
+Veb Studio brauzerdə hazır `.sh` GROMACS skriptini ixrac edir. Yerli sistemdə GROMACS (`gmx`) quraşdırılıbsa, `carboxmol.gromacs` modulu vasitəsilə bütün 8 mərhələni avtomatlaşdırmaq olar:
 
 ```python
-from carboxmol.simulation import GROMACSManager
+from carboxmol.gromacs import GromacsPipeline, PipelineConfig
 
-sim = GROMACSManager("4LGN.pdb", output_dir="md_simulyasiya")
-
-sim.setup_system(
+cfg = PipelineConfig(
     forcefield="amber99sb-ildn",
-    water="tip3p",
-    box_type="dodecahedron",
-    box_distance=1.2,
-    ion_concentration=0.15
+    water_model="spce",
+    box_type="cubic",
+    box_clearance_nm=1.0,
+    salt_concentration_m=0.15,
+    prod_duration_ns=1.0,
 )
-
-sim.minimize(max_steps=50000, tolerance=100.0)
-sim.equilibrate_nvt(temperature=300.0, duration_ps=100)
-sim.equilibrate_npt(pressure_bar=1.0, duration_ps=100)
-sim.run_production(duration_ns=10.0, timestep_fs=2.0)
+pipe = GromacsPipeline(workdir="md_4LGN", config=cfg)
+result = pipe.run_full_pipeline("4LGN.pdb")
 ```
 
 ---

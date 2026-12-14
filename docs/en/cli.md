@@ -1,6 +1,8 @@
-# CarboxMol Command-Line Interface (CLI)
+# CarboxMol Developer CLI & Local Bridge (Optional)
 
-The `carboxmol` command is installed together with the Python package (`pip install -e .` inside the `carboxmol` repository). All subcommands accept either a local PDB/mmCIF file or a 4-character PDB ID, which is fetched from the RCSB PDB.
+> **Web & PWA First:** End users run **CarboxMol** directly in the browser at [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html) or install it as a cross-OS Progressive Web App (PWA) — no standalone desktop app or CLI installation is required. The `carboxmol` CLI below is strictly for optional local developer workflows and local compute bridge setups (`pip install -e .` inside the pre-release `carboxmol` source repository).
+
+All subcommands accept either a local PDB/mmCIF file or a 4-character PDB ID fetched from the RCSB PDB.
 
 ```bash
 carboxmol [--version] [--host HOST] [--port PORT] [--no-browser] [SUBCOMMAND | PDB_ID] ...

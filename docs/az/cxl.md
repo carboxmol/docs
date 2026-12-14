@@ -1,54 +1,65 @@
 # CarboxMol Kristalloqrafik Dili (CXL) ilə Skriptləşdirmə
 
-**Makro Avtomatlaşdırması, Qrup Halında Modelləşdirmə və Təkrarolunan Tədqiqat**
+**Makro Avtomatlaşdırması, Elektron Sıxlığı Konturlaması və Təkrarolunan Tədqiqat**
 
 ---
 
 ## 1. CXL Giriş
 
-**CarboxMol Kristalloqrafik Dili (CXL)** CarboxMol daxilində avtomatlaşdırılmış molekulyar modelləşdirmə, koordinat manipulyasiyası və qrafik təsvirlərin generasiyası üçün yaradılmış deklarativ skript dilidir.
+**CarboxMol Kristalloqrafik Dili (CXL)** CarboxMol Veb Studiyası daxilində (`.CXL Macro Editor` panelində) və Python makro mühərrikində (`carboxmol.macro`) avtomatlaşdırılmış molekulyar vizuallaşdırma, aktiv mərkəz fokuslanması və kristalloqrafik validasiya üçün nəzərdə tutulmuş mətn-əsaslı skript dilidir.
 
-```bash
-carboxmol script boru_xetti.cxl
+---
+
+## 2. Qrammatika və Dəstəklənən Əmrlər
+
+* Hər sətirdə bir əmr yazılır; birinci token əmrin adıdır (böyük/kiçik hərf fərqi yoxdur).
+* `#` ilə başlayan sətirlər şərh sayılır (`# Açar: Dəyər` forması metadata kimi oxunur).
+* `--açar=dəyər` formalı parametrlər açar-dəyər arqumentləri kimi ötürülür.
+
+| Qrup | Dəstəklənən Əmrlər |
+| :--- | :--- |
+| Yükləmə | `load`, `load_structure`, `load_cif`, `load_file`, `fetch`, `fetch_pdb`, `open` |
+| Elektron sıxlığı | `density`, `density_map`, `load_density`, `map_fetch`, `map_contour`, `set_sigma` |
+| Seçim və kamera | `select`, `select_pair`, `set_active_site`, `focus_pocket`, `focus_residue`, `center`, `center_camera`, `zoom`, `zoom_pair` |
+| Ölçmə | `measure`, `measure_distance`, `measure_dist`, `distance`, `measure_angle`, `measure_dihedral` |
+| Görünüş | `set_view_preset`, `style_cartoon`, `style_sticks`, `style_waters`, `color`, `show`, `hide`, `surface`, `set_background` |
+| Kimya və audit | `protonate`, `model_protonation_state`, `set_proton_state`, `audit`, `audit_atoms`, `validate`, `metal`, `pli` |
+| Məhdudiyyətlər və ixrac | `restrain`, `restraint_distance`, `export_restraints`, `refine`, `screenshot`, `save` |
+
+---
+
+## 3. İşlək Nümunə Skript (Veb Studio və `carboxmol.macro` üçün Təsdiqlənib)
+
+```cxl
+# CarboxMol Macro: Automated Active-Site Validation & Density Mapping
+# Target: 3X2M (Human Aldose Reductase, 0.93 A)
+load_structure 3X2M --source=pdbe --type=cif
+set_view_preset crystallographic_native
+style_sticks --element_colors=standard
+style_waters --enabled=true
+density_map 2fofc --sigma=1.4 --scope=pocket
+density_map fofc_positive --sigma=3.0
+density_map fofc_negative --sigma=-3.0
+select_pair site_1 --res1=A:149:OD2 --res2=A:162:OE1
+focus_pocket --radius=4.5
+measure_distance
+audit
+restraint_distance --target=2.512 --sigma=0.020
+model_protonation_state --state=lbhb
+center_camera
 ```
 
 ---
 
-## 2. Qrammatika və Əmrlər
+## 4. Python API ilə Validasiya
 
-CXL əmrləri böyük/kiçik hərfə həssas deyil. `#` ilə başlayan sətirlər şərh sayılır.
+```python
+from carboxmol.macro import parse_cxl_script, validate_cxl_script
+from carboxmol.scripting import CXLInterpreter
 
-### Fayl Yükləmə
-```text
-LOAD 4LGN
-LOAD MAP ./maps/4LGN_2fofc.ccp4
-```
-
-### Atom Seçimləri
-```text
-SELECT active_site "chain A and (resi 94, 96, 119, 262)"
-SELECT zinc "element ZN"
-SELECT pocket_water "element O and resn HOH and within 3.0 of active_site"
-```
-
-### Vizuallaşdırma
-```text
-REPRESENT "protein" CARTOON
-COLOR "protein" SECONDARY
-
-REPRESENT active_site STICK
-COLOR active_site ELEMENT
-
-REPRESENT "resn LIG" SURFACE
-COLOR "resn LIG" CYAN OPACITY 0.6
-```
-
-### Həndəsi Analiz və Dəqiqləşdirmə
-```text
-DISTANCE A:ASP25:OD2 A:GLU102:OE2
-ANGLE A:HIS94:NE2 A:ZN262:ZN A:HIS96:NE2
-METAL DETECT CUTOFF 2.80
-PLI ANALYZE LIGAND "resn LIG"
-REFINE CYCLES 50 TOLERANCE 1e-4 OUTPUT refined.pdb
-RENDER sekil.png WIDTH 1920 HEIGHT 1080
+text = open("pipeline.cxl", encoding="utf-8").read()
+report = validate_cxl_script(text)
+script = parse_cxl_script(text)
+print(script.to_json())
+results = CXLInterpreter().execute_script(text)
 ```

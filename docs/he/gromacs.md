@@ -28,7 +28,28 @@ CarboxMol כוללת חבילת **GROMACS Molecular Dynamics (MD)** המאפשר
 
 ---
 
-## 3. ניתוח מסלול
+## 3. דוגמת קוד ב-Python (גשר חישוב מקומי)
+
+בסטודיו האינטרנטי ניתן לייצא ישירות סקריפט `.sh` מוכן להרצה ב-GROMACS. בסביבת שרת מקומית שבה מותקן `gmx`, ניתן להפעיל את `carboxmol.gromacs`:
+
+```python
+from carboxmol.gromacs import GromacsPipeline, PipelineConfig
+
+cfg = PipelineConfig(
+    forcefield="amber99sb-ildn",
+    water_model="spce",
+    box_type="cubic",
+    box_clearance_nm=1.0,
+    salt_concentration_m=0.15,
+    prod_duration_ns=1.0,
+)
+pipe = GromacsPipeline(workdir="md_4LGN", config=cfg)
+result = pipe.run_full_pipeline("4LGN.pdb")
+```
+
+---
+
+## 4. ניתוח מסלול
 * **RMSD:** בדיקת יציבות המבנה בהשוואה למבנה ההתחלתי.
 * **RMSF:** גמישות שיירים והשוואה לגורמי B קריסטלוגרפיים.
 * **רדיוס סיבוב ($R_g$):** דחיסות המבנה לאורך זמן.
