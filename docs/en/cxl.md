@@ -33,12 +33,12 @@ Unrecognised verbs are reported as validation errors before execution.
 
 ```text
 # CarboxMol Macro: Automated Active-Site Validation & Restraint Generation
-# Workflow: 4LGN HIV-1 Protease Catalytic Dyad Audit
-load 4LGN.cif
-select carboxyl_dyad resn ASP,GLU and chain A and resi 25,214
-measure distance carboxyl_dyad cutoff 3.20
+# Workflow: 4LGN Asp75-Asp139 Low-Barrier Hydrogen Bond (LBHB) Audit
+load 4LGN
+select carboxyl_dyad resn ASP,GLU and chain A and resi 75,139
+measure distance carboxyl_dyad cutoff 3.00
 audit carboxyl_dyad
-restrain carboxyl_dyad target 2.49 sigma 0.02 out 4LGN_lbhb.txt
+restrain carboxyl_dyad target 2.42 sigma 0.02 out 4LGN_lbhb.txt
 save session 4LGN_audit.cxs
 ```
 
