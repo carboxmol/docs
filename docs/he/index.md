@@ -3,7 +3,7 @@
 **שולחן עבודה קריסטלוגרפי תלת-ממדי, סטודיו WebGL אינטראקטיבי וחבילת סימולציות GROMACS MD**
 
 **מחברים:** סולימאן מ. חג'יזאדה ופרופ' גריב נ. מורשודוב  
-*גרסה:* 0.8.2  
+*גרסה:* 0.8.3  
 *פלטפורמה:* פלטפורמת ביולוגיה מבנית CarboxMol  
 *אימייל מחבר מתכתב:* `suleyman.hacizade1@gmail.com`  
 *סטודיו רשמי ברשת:* [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)  

@@ -42,7 +42,7 @@ In focal modes (**Focus `10.5 Å`**, **Pocket `4.5 Å`**, **Residue `2.0 Å`**),
 
 ## 4. Orthogonal Chicken-Wire Engine & Interactive Sigma Histogram
 
-Within CarboxMol Studio (`v0.8.2`), experimental density maps render by default via an authentic Coot / GemmiMol-style **Orthogonal Chicken-Wire Engine** directly into GPU `GL_LINES`:
+Within CarboxMol Studio (`v0.8.3`), experimental density maps render by default via an **Orthogonal Chicken-Wire Engine** directly into GPU `GL_LINES`:
 
 ```text
 BinaryCIF / CCP4 Mode-2 Voxel Grid (Nx x Ny x Nz)

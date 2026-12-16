@@ -16,7 +16,7 @@ $$\rho(\mathbf{r}) = \frac{1}{V} \sum_{\mathbf{h}} |F(\mathbf{h})| \exp[-2\pi i 
 
 ---
 
-## 2. גילוף מפה במרחב האמיתי, BinaryCIF ו-Chicken-Wire (`v0.8.2`)
+## 2. גילוף מפה במרחב האמיתי, BinaryCIF ו-Chicken-Wire (`v0.8.3`)
 
 CarboxMol מפענחת ישירות מפות **BinaryCIF VolumeServer** (`maps.rcsb.org` / PDBe — מותאם ל-Safari/WebKit, Chrome ו-PWA), **CCP4 Mode-2** ו-**MRC2014**, ומרנדרת קווי מתאר אורתוגונליים (`XY/YZ/XZ`) עם עידון **2× Catmull-Rom (`~0.21 Å`)** ברדיוס מוקד רציף של **$10.5\,\text{Å}$**:
 $$\mathcal{V}_{\text{focus}} = \{ \mathbf{r} \in \mathcal{V} \mid \|\mathbf{r} - \mathbf{r}_0\| \le R_{\text{focus}} \}$$

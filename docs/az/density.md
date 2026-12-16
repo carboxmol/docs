@@ -26,7 +26,7 @@ $$\rho(\mathbf{r}) = \frac{1}{V} \sum_{\mathbf{h}} |F(\mathbf{h})| \exp[-2\pi i 
 
 ## 3. Ortogonal Chicken-Wire (2× Catmull-Rom) və `10.5 Å` Fokus Sahəsi
 
-CarboxMol Studio (`v0.8.2`) xəritələri susmaya görə **2× Catmull-Rom trikubik sub-grid (`~0.21 Å`)** dəqiqləşdirməsi ilə 3 ortogonal müstəvidə (`XY/YZ/XZ`) birbaşa GPU `GL_LINES` xətləri kimi göstərir (`G` düyməsi ilə **3D Mesh** rejiminə keçid mümkündür).
+CarboxMol Studio (`v0.8.3`) xəritələri susmaya görə **2× Catmull-Rom trikubik sub-grid (`~0.21 Å`)** dəqiqləşdirməsi ilə 3 ortogonal müstəvidə (`XY/YZ/XZ`) birbaşa GPU `GL_LINES` xətləri kimi göstərir (`G` düyməsi ilə **3D Mesh** rejiminə keçid mümkündür).
 
 * **Standart səviyyələr:** $2mF_o - DF_c$ safir-kobalt (`#4b7df5`, **$1.5\sigma$**), $+mF_o - DF_c$ yaşıl (`#2bd965`, **$+3.0\sigma$**), $-mF_o - DF_c$ qırmızı (`#f0445c`, **$-3.0\sigma$**).
 * **Fokus radiusu (`10.5 Å`):** Seçilmiş mərkəz $\mathbf{r}_0$ ətrafında zülal, su molekulları və modelə salınmamış fərq zirvələrini bütöv göstərir.

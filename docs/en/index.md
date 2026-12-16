@@ -3,7 +3,7 @@
 **Universal 3D Macromolecular Crystallography Workbench, Interactive WebGL Studio & GROMACS MD Simulation Suite**
 
 **Authors:** Suleiman M. Hajizadeh & Prof. Garib N. Murshudov  
-*Version:* 0.8.2  
+*Version:* 0.8.3  
 *Platform:* CarboxMol Structural Biology Platform  
 *Corresponding Author:* `suleyman.hacizade1@gmail.com`  
 *Official Web Studio:* [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)  

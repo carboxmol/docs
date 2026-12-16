@@ -8,7 +8,7 @@
 * **Suleiman M. Hajizadeh** — Lead Software Architect & Computational Structural Biologist
 * **Prof. Garib N. Murshudov** — Senior Scientific Advisor, Head of Computational Structural Biology, MRC Laboratory of Molecular Biology (Cambridge, UK)
 
-**Version:** 0.8.2  
+**Version:** 0.8.3  
 **License:** Mozilla Public License 2.0 (MPL-2.0)  
 **Official Web Studio:** [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)  
 **Documentation Portal:** [https://carboxmol.readthedocs.io/en/latest/](https://carboxmol.readthedocs.io/en/latest/)  
@@ -263,7 +263,7 @@ When utilizing CarboxMol in scientific investigations, cite:
 
 > **Suleiman M. Hajizadeh & Prof. Garib N. Murshudov (2026).**  
 > *CarboxMol: Universal 3D Macromolecular Crystallography Workbench, Interactive WebGL Studio, and GROMACS Molecular Dynamics Simulation Suite.*  
-> **CarboxMol Structural Biology Platform**, v0.8.2.  
+> **CarboxMol Structural Biology Platform**, v0.8.3.  
 > [https://carboxmol.readthedocs.io/en/latest/](https://carboxmol.readthedocs.io/en/latest/)
 
 ### Online Resources & Source Code

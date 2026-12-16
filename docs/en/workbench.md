@@ -25,7 +25,8 @@ CarboxMol Studio supports multiple simultaneous representation modes that can be
 | **Crystallographic Sticks & Double Bonds** | Slender `0.11 Å` sticks with parallel twin double bonds (`C=O`, carboxylates, aromatics) | High-clarity active-site and backbone inspection against electron density |
 | **Solvent Waters (`HOH`)** | Glossy 3D rose-pink spheres (`#f25c93`, `0.28 Å`) | Direct verification of crystallographic water cages inside $2mF_o - DF_c$ peaks |
 | **Space Group Symmetry Mates (`I`)** | Real-time crystal mates from 65 chiral Sohncke space groups & `REMARK 290` | Crystal packing contacts and symmetry-related density interpretation |
-| **Orthogonal Chicken-Wire (`G`)** | 2× Catmull-Rom refined `XY/YZ/XZ` `GL_LINES` (`~0.21 Å` grid) + `3D Mesh` toggle | Coot / GemmiMol-grade real-space validation against experimental diffraction data |
+| **Orthogonal Chicken-Wire (`G`)** | 2× Catmull-Rom refined `XY/YZ/XZ` `GL_LINES` (`~0.21 Å` grid) + `3D Mesh` toggle | High-clarity real-space validation against experimental diffraction data |
+| **Ball-and-Stick Ligands** | Glossy 3D ligand spheres (`0.30 Å`) & cylinders (`0.15 Å`) against slender protein sticks | Immediate visual separation of bound sugars, drugs, and cofactors |
 | **Cartoon Ribbons (`M`)** | Backbone C$\alpha$ trace with $\alpha$-helix cylinders and $\beta$-sheet arrows | Global protein fold and topology visualization |
 | **CPK Spheres & Wireframe** | Full van der Waals spheres and lightweight line vectors | Steric clash detection and rapid whole-structure inspection |
 
@@ -39,7 +40,7 @@ The 3D canvas supports intuitive multi-button mouse and touch gestures:
 * **Translate (Pan):** Right-click + Drag (or two-finger drag) translates the camera in the screen-parallel plane.
 * **Zoom:** Scroll wheel (or pinch-to-zoom) moves the camera along the view vector.
 * **Center / Recenter:** Double-click on any atom or residue to re-center the camera rotation origin onto that coordinate.
-* **Z-Clipping (Slab) & GPU Black Depth-Fog:** Default **$4\,\text{Å}$** crystallographic slab with calibrated GPU perspective depth-fog into pure `#000000` black (`Shift + Scroll` or `<` / `>` adjusts slab width; `E` toggles fog).
+* **Orthographic Asymmetric `1 : 3` Slab & GPU Black Depth-Fog:** Orthographic crystallographic projection with default **$4\,\text{Å}$** asymmetric slab (`-1.0 Å` front to `+3.0 Å` back) and calibrated linear GPU depth-fog into pure `#000000` black (`Shift + Scroll` or `<` / `>` adjusts slab width; `E` toggles fog).
 * **Crystallographer Focus Mode (`Z`):** Expands the 3D viewport to ~94% of the screen with a minimal floating HUD (`Tri-Map`, `Sym [I]`, `HOH`, `Lbl [Q]`, `Wire [G]`, `Hist [U]`, `Exit [Z]`).
 * **Residue-by-Residue Chain Walk (`Space` / `Shift+Space`):** Walks sequentially along polymer residues, locking the camera pivot on `CA` and recentering the $10.5\,\text{Å}$ electron density sphere live.
 * **Unified Keyboard Shortcuts:** `T` (Tri-Map), `I` (Symmetry Mates), `U` (Density Histogram), `W` (Waters), `G` (Chicken-Wire / 3D Mesh), `Q` (3D Labels), `[` / `]` ($\mp 0.05\sigma$), `Home` / `End` (Stick Width), `Ctrl+G` (Go to Atom), `?` / `H` (Shortcuts Window).

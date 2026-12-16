@@ -3,7 +3,7 @@
 **Universal 3D Makromolekulyar Kristalloqrafiya İş Masası, İnteraktiv WebGL Studio və GROMACS MD Simulyasiya Paketi**
 
 **Müəlliflər:** Süleyman M. Hacızadə və Prof. Qərib N. Mürşüdov  
-*Versiya:* 0.8.2  
+*Versiya:* 0.8.3  
 *Platforma:* CarboxMol Hesablamalı Struktur Biologiya Platforması  
 *Əlaqədar Müəllif:* `suleyman.hacizade1@gmail.com`  
 *Rəsmi Web Studio:* [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)  
