@@ -8,7 +8,7 @@
 
 > **Suleiman M. Hajizadeh & Prof. Garib N. Murshudov (2026).**  
 > *CarboxMol: Universal 3D Macromolecular Crystallography Workbench, Interactive WebGL Studio, and GROMACS Molecular Dynamics Simulation Suite.*  
-> **CarboxMol Structural Biology Platform**, v0.4.5.  
+> **CarboxMol Structural Biology Platform**, v0.8.2.  
 > WebGL Studio: [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)  
 > פורטל תיעוד: [https://carboxmol.readthedocs.io/en/latest/](https://carboxmol.readthedocs.io/en/latest/)
 
@@ -23,7 +23,7 @@
   title        = {CarboxMol: Universal 3D Macromolecular Crystallography Workbench, Interactive WebGL Studio, and GROMACS Molecular Dynamics Simulation Suite},
   journal      = {CarboxMol Structural Biology Platform},
   year         = {2026},
-  volume       = {0.4.5},
+  volume       = {0.8.2},
   publisher    = {CarboxMol Platform},
   url          = {https://carboxmol.github.io/},
   note         = {Interactive 3D Crystallography Workbench & Molecular Dynamics Suite}
@@ -31,7 +31,7 @@
 ```
 
 ### פורמט APA (מהדורה שביעית)
-Suleiman M. Hajizadeh & Garib N. Murshudov (2026). *CarboxMol: Universal 3D Macromolecular Crystallography Workbench, Interactive WebGL Studio, and GROMACS Molecular Dynamics Simulation Suite* (Version 0.4.5). CarboxMol Structural Biology Platform. https://carboxmol.readthedocs.io/en/latest/
+Suleiman M. Hajizadeh & Garib N. Murshudov (2026). *CarboxMol: Universal 3D Macromolecular Crystallography Workbench, Interactive WebGL Studio, and GROMACS Molecular Dynamics Simulation Suite* (Version 0.8.2). CarboxMol Structural Biology Platform. https://carboxmol.readthedocs.io/en/latest/
 
 ### פורמט RIS (EndNote / Mendeley / Zotero)
 ```text
@@ -41,7 +41,7 @@ AU  - Murshudov, Garib N.
 TI  - CarboxMol: Universal 3D Macromolecular Crystallography Workbench, Interactive WebGL Studio, and GROMACS Molecular Dynamics Simulation Suite
 T2  - CarboxMol Structural Biology Platform
 PY  - 2026
-VL  - 0.4.5
+VL  - 0.8.2
 UR  - https://carboxmol.readthedocs.io/en/latest/
 ER  - 
 ```

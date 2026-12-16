@@ -16,7 +16,10 @@ $$\rho(\mathbf{r}) = \frac{1}{V} \sum_{\mathbf{h}} |F(\mathbf{h})| \exp[-2\pi i 
 
 ---
 
-## 2. גילוף מפה במרחב האמיתי (Carving)
+## 2. גילוף מפה במרחב האמיתי, BinaryCIF ו-Chicken-Wire (`v0.8.2`)
 
-במקום לרנדר את תא היחידה השלם, CarboxMol מאפשרת לחלץ כדור צפיפות ממוקד ברדיוס מוגדר סביב אתר קטליטי או ליגנד:
-$$\mathcal{V}_{\text{carved}} = \{ \mathbf{r} \in \mathcal{V} \mid \|\mathbf{r} - \mathbf{r}_0\| \le R_{\text{carve}} \}$$
+CarboxMol מפענחת ישירות מפות **BinaryCIF VolumeServer** (`maps.rcsb.org` / PDBe — מותאם ל-Safari/WebKit, Chrome ו-PWA), **CCP4 Mode-2** ו-**MRC2014**, ומרנדרת קווי מתאר אורתוגונליים (`XY/YZ/XZ`) עם עידון **2× Catmull-Rom (`~0.21 Å`)** ברדיוס מוקד רציף של **$10.5\,\text{Å}$**:
+$$\mathcal{V}_{\text{focus}} = \{ \mathbf{r} \in \mathcal{V} \mid \|\mathbf{r} - \mathbf{r}_0\| \le R_{\text{focus}} \}$$
+
+* **קווי מתאר ברירת מחדל:** כחול קובלט `#4b7df5` ($2mF_o - DF_c$ ב-$1.5\sigma$), ירוק `#2bd965` ($+3.0\sigma$) ואדום `#f0445c` ($-3.0\sigma$).
+* **היסטוגרמת סיגמא אינטראקטיבית (`U`)** ומתאם מרחב אמיתי מרובה-אטומים (RSCC).

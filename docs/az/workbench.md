@@ -6,7 +6,7 @@
 
 ## 1. Giriş
 
-**CarboxMol İş Masası** struktur biologiyası və kriyo-EM modellərinin araşdırılması üçün yaradılmış WebGL əsaslı yüksək məhsuldarlıqlı 3D mühitdir. Həm yerli server (`carboxmol server`), həm də sərbəst PWA kimi [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html) ünvanında mövcuddur.
+**CarboxMol İş Masası** struktur biologiyası və kriyo-EM modellərinin araşdırılması üçün yaradılmış WebGL əsaslı yüksək məhsuldarlıqlı 3D mühitdir. Bütün müasir brauzerlərdə və quraşdırıla bilən PWA kimi [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html) ünvanında işləyir.
 
 ---
 
@@ -28,7 +28,9 @@ CarboxMol Studio bir neçə eyni vaxtda işləyən render rejimini dəstəkləyi
 * **Sürüşdürmə (Pan):** Sağ düymə + Çəkmə kameranı ekrana paralel müstəvidə hərəkət etdirir.
 * **Yaxınlaşdırma (Zoom):** Siçan çarxı baxış oxu boyu hərəkəti təmin edir.
 * **Mərkəzləşdirmə:** İstənilən atom üzərinə ikiqat klik həmin koordinatı kameranın mərkəzinə gətirir.
-* **Z-Kəsmə (Slab):** Shift + Çarx daxili strukturları aydınlaşdırmaq üçün ön və arxa kəsmə müstəvilərini nizamlayır.
+* **Z-Kəsmə (`4 Å` Slab) və GPU Qara Dərinlik Dumanı (`#000000`):** Susmaya görə `4 Å` kristalloqrafik kəsik və ön/arxa qatları dəqiq ayıran GPU dərinlik dumanı (`<` / `>` və ya `Shift + Çarx`, duman üçün `E`).
+* **İkiqat Kovalent Rabitələr və Kristalloqrafik Su Sferaları (`HOH`):** `0.11 Å` incə çubuqlarda paralel `C=O`, karboksilat və aromatik ikiqat rabitələr, həmçinin `2mFo-DFc` qəfəsləri daxilində 3D çəhrayı su molekulları (`W`).
+* **Fəza Qrupu Simmetriya Qonşuları (`I`) və Fokus Rejimi (`Z`):** 65 xiral fəza qrupu + `REMARK 290` üzrə real vaxt simmetriya qonşuları, ~94% 3D Fokus Rejimi (`Z`), `Space`/`Shift+Space` ilə zəncir boyu qalıqdan-qalığa keçid, `U` sigma histoqramı və `Q` 3D etiket idarəetməsi.
 
 ---
 

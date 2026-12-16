@@ -3,7 +3,7 @@
 **Universal 3D Macromolecular Crystallography Workbench, Interactive WebGL Studio & GROMACS MD Simulation Suite**
 
 **Authors:** Suleiman M. Hajizadeh & Prof. Garib N. Murshudov  
-*Version:* 0.4.5  
+*Version:* 0.8.2  
 *Platform:* CarboxMol Structural Biology Platform  
 *Corresponding Author:* `suleyman.hacizade1@gmail.com`  
 *Official Web Studio:* [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)  
@@ -17,7 +17,7 @@
 
 ### Core Capabilities
 * **Interactive 3D WebGL Studio & PWA:** High-performance hardware-accelerated molecular rendering supporting secondary structure cartoons, ribbons, sticks, CPK van der Waals spheres, transparent solvent-accessible surfaces, and clipping planes.
-* **Electron Density Map Viewing & Carving:** Native binary CCP4/MRC/DSym map reading, dynamic $\sigma$-contour level slicing, and real-space local map carving ($2mF_o - DF_c$ and $mF_o - DF_c$) around selected residues, ligands, and catalytic sites.
+* **Electron Density Map Viewing & Carving:** Native binary BinaryCIF/CCP4/MRC map reading, dynamic $\sigma$-contour level slicing, and real-space local map carving ($2mF_o - DF_c$ and $mF_o - DF_c$) around selected residues, ligands, and catalytic sites.
 * **Bioinorganic Metal Coordination Engine:** Automated detection and classification of transition and divalent metal coordination polyhedra ($\text{Zn}^{2+}, \text{Mg}^{2+}, \text{Ca}^{2+}, \text{Fe}^{2+}/\text{Fe}^{3+}, \text{Mn}^{2+}, \text{Cu}^{2+}$) into 4-fold (tetrahedral, square planar) and 6-fold (octahedral) geometries.
 * **Non-Covalent Interaction Analysis (PLI):** Quantitative detection of salt bridges, $\pi\text{--}\pi$ stacking, cation--$\pi$ interactions, and hydrogen bonding networks.
 * **Real-Space Geometric Refinement:** Torsion-angle and bond-distance regularization with iterative convergence reporting.

@@ -22,9 +22,9 @@ CarboxMol natively decodes and visualizes industry-standard binary density forma
 
 | Format | Specification | Features |
 | :--- | :--- | :--- |
+| **BinaryCIF (VolumeServer)** | Gzip-compressed MessagePack / BinaryCIF (`maps.rcsb.org`, PDBe DensityServer) | Delivers both $2mF_o - DF_c$ and $mF_o - DF_c$ maps in ~300 KB–1.5 MB for instant streaming in Safari/WebKit, Chrome, Firefox, and iOS/Android PWAs. |
 | **CCP4** | Standard crystallographic map format (Mode 2: 32-bit floating point) | Header contains unit cell dimensions ($a, b, c, \alpha, \beta, \gamma$), grid size ($N_x, N_y, N_z$), space group number, and mean/RMS statistics. |
 | **MRC / MRC2014** | Universal electron microscopy format | Fully compatible with single-particle cryo-EM reconstructions and tomograms. |
-| **DSym** | Compact density format for web streaming | Lightweight compression optimized for rapid WebGL rendering in browser sessions. |
 
 ---
 
@@ -32,29 +32,28 @@ CarboxMol natively decodes and visualizes industry-standard binary density forma
 
 Rendering entire macromolecular unit cells creates excessive GPU overhead and visual clutter. CarboxMol features a dynamic **Real-Space Map Carver** that extracts localized density spheres:
 
-### Carving Algorithm
-Given a selection center $\mathbf{r}_0$ and a user-defined carving radius $R_{\text{carve}}$ (typically $5.0 - 8.0\,\text{Å}$):
-$$\mathcal{V}_{\text{carved}} = \{ \mathbf{r} \in \mathcal{V} \mid \|\mathbf{r} - \mathbf{r}_0\| \le R_{\text{carve}} \}$$
+### Focal Sphere & Real-Space Density Scope
+Given a focal center $\mathbf{r}_0$ and focal radius $R_{\text{focus}}$ (default **$10.5\,\text{Å}$**, covering a full $21\,\text{Å}$ close-up diameter):
+$$\mathcal{V}_{\text{focus}} = \{ \mathbf{r} \in \mathcal{V} \mid \|\mathbf{r} - \mathbf{r}_0\| \le R_{\text{focus}} \}$$
 
-Density voxels outside the carving sphere are clipped, leaving a clean, focused isocontour cage centered precisely on:
-* Catalytic dyads and active site residues.
-* Coordinated transition metal polyhedra.
-* Bound drugs, cofactors, and prospective small-molecule ligands.
+In focal modes (**Focus `10.5 Å`**, **Pocket `4.5 Å`**, **Residue `2.0 Å`**), CarboxMol renders complete unbroken density around protein atoms, solvent waters, and unmodeled positive/negative difference peaks without cutting off valid peaks. In **All Atoms** mode, voxel-space atom carving suppresses distant bulk-solvent Fourier noise across the unit cell.
 
 ---
 
-## 4. WebGL Density Mesh Visualization
+## 4. Orthogonal Chicken-Wire Engine & Interactive Sigma Histogram
 
-Within CarboxMol Studio, density maps are triangulated on-the-fly using an optimized Marching Cubes implementation:
+Within CarboxMol Studio (`v0.8.2`), experimental density maps render by default via an authentic Coot / GemmiMol-style **Orthogonal Chicken-Wire Engine** directly into GPU `GL_LINES`:
 
 ```text
-Density Voxel Grid (Nx x Ny x Nz)
-  └── Trilinear Interpolation at query points
-        └── Marching Cubes Surface Triangulation at user sigma
-              └── Hardware-Accelerated Wireframe / Smooth Surface Shaders
+BinaryCIF / CCP4 Mode-2 Voxel Grid (Nx x Ny x Nz)
+  └── 2x Separable 3D Catmull-Rom Tricubic Sub-Grid (~0.42 Å -> ~0.21 Å)
+        └── 2D Marching Squares Slices along XY, YZ, and XZ Grid Planes
+              └── Pure GPU GL_LINES + Perspective WebGL Depth-Fog (#000000)
 ```
 
-### Studio Density Controls
-* **$\sigma$-Level Slider:** Adjust the contour threshold continuously from $0.5\sigma$ to $6.0\sigma$.
-* **Carving Radius:** Expand or contract the active site visualization sphere ($2.0 - 15.0\,\text{Å}$).
-* **Color Customization:** Configure independent wireframe colors and opacities for $2mF_o - DF_c$ (default: cyan) and $mF_o - DF_c$ (default: green/red).
+Users can also switch instantaneously (`G` shortcut) between **Chicken-Wire** and **3D Mesh** (Marching Cubes wireframe).
+
+### Studio Density Controls & Validation
+* **Default Contours:** Sapphire-cobalt `#4b7df5` for $2mF_o - DF_c$ at **$1.5\sigma$**, emerald `#2bd965` for $+mF_o - DF_c$ at **$+3.0\sigma$**, and crimson `#f0445c` for $-mF_o - DF_c$ at **$-3.0\sigma$**.
+* **Live Sigma Histogram (`U`):** Interactive $\sigma$-distribution histogram supporting direct click/drag threshold scrubbing alongside `[` / `]` ($\mp 0.05\sigma$) and `Alt + Wheel`.
+* **Multi-Atom Superposition RSCC:** Client-side real-space correlation coefficient (CC) computed against an isotropic heavy-atom Gaussian superposition envelope consistent with the peak $\sigma$ validation badge.

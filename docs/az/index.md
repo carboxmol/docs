@@ -3,7 +3,7 @@
 **Universal 3D Makromolekulyar Kristalloqrafiya İş Masası, İnteraktiv WebGL Studio və GROMACS MD Simulyasiya Paketi**
 
 **Müəlliflər:** Süleyman M. Hacızadə və Prof. Qərib N. Mürşüdov  
-*Versiya:* 0.4.5  
+*Versiya:* 0.8.2  
 *Platforma:* CarboxMol Hesablamalı Struktur Biologiya Platforması  
 *Əlaqədar Müəllif:* `suleyman.hacizade1@gmail.com`  
 *Rəsmi Web Studio:* [https://carboxmol.github.io/studio.html](https://carboxmol.github.io/studio.html)  
@@ -17,7 +17,7 @@
 
 ### Əsas İmkanlar
 * **İnteraktiv 3D WebGL Studio və PWA:** 100,000-dən artıq atomu 60 FPS sürəti ilə render edən, karikatura lentləri (cartoon), çubuqlar (sticks), CPK sferaları və həlledici səthlərini dəstəkləyən aparat təminatlı mühərrik.
-* **Elektron Sıxlığı Xəritələrinin İzlənməsi və Kəsilməsi (Carving):** İkili CCP4/MRC/DSym xəritələrinin oxunması, dinamik $\sigma$-səviyyəli izokonturların çəkilməsi və seçilmiş qalıqlar ətrafında real fəzada yerli kəsmə ($2mF_o - DF_c$ və $mF_o - DF_c$).
+* **Elektron Sıxlığı Xəritələrinin İzlənməsi və Kəsilməsi (Carving):** İkili BinaryCIF/CCP4/MRC xəritələrinin oxunması, dinamik $\sigma$-səviyyəli izokonturların çəkilməsi və seçilmiş qalıqlar ətrafında real fəzada yerli kəsmə ($2mF_o - DF_c$ və $mF_o - DF_c$).
 * **Bioqeyri-üzvi Metal Koordinasiya Mühərriki:** Keçid və ikivalentli metal ionlarının ($\text{Zn}^{2+}, \text{Mg}^{2+}, \text{Ca}^{2+}, \text{Fe}^{2+}/\text{Fe}^{3+}, \text{Mn}^{2+}, \text{Cu}^{2+}$) 4-qat (tetraedral, kvadrat planar) və 6-qat (oktaedral) koordinasiya həndəsəsinin avtomatik təsnifatı.
 * **Qeyri-Kovalent Qarşılıqlı Təsirlər (PLI):** Duz körpülərinin, $\pi\text{--}\pi$ stekinqin, kation--$\pi$ təsirlərinin və hidrogen rabitəsi şəbəkələrinin kəmiyyət analizi.
 * **Real Fəza Həndəsi Dəqiqləşdirməsi:** Torsion bucaqlarının və rabitə məsafələrinin nizamlanması və requlyarizasiyası.
